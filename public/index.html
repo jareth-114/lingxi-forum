@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灵犀论坛 · 技术 | 生活 | 热爱</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#/home">
+      <span class="logo-mark">⌘</span>
+      <span class="logo-text">灵犀论坛</span>
+      <span class="logo-badge">BETA</span>
+    </a>
+    <form class="search-box" id="search-form">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="text" placeholder="搜索帖子、内容、标签…" maxlength="50" autocomplete="off">
+    </form>
+    <nav class="topnav">
+      <a href="#/home">首页</a>
+      <a href="#/favorites">我的收藏</a>
+    </nav>
+    <div class="user-area" id="user-area"><!-- js 渲染 --></div>
+  </div>
+</header>
+
+<main id="app" class="container"></main>
+
+<footer class="footer">
+  <span>灵犀论坛 · 一个由热爱驱动的小社区</span>
+  <span class="footer-muted">全栈 · Node.js + SQLite · 零依赖</span>
+</footer>
+
+<!-- 登录 / 注册弹窗 -->
+<div class="modal-mask hidden" id="auth-modal">
+  <div class="modal">
+    <button class="modal-close" id="auth-close">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-mode="login">登 录</button>
+      <button class="auth-tab" data-mode="register">注 册</button>
+    </div>
+    <form id="auth-form" class="auth-form">
+      <div class="field">
+        <label for="auth-username">用户名</label>
+        <input id="auth-username" maxlength="20" placeholder="3-20 位字母 / 数字 / 下划线" required>
+      </div>
+      <div class="field" id="field-nickname" style="display:none">
+        <label for="auth-nickname">昵称（选填）</label>
+        <input id="auth-nickname" maxlength="20" placeholder="展示给其他人看的名字">
+      </div>
+      <div class="field">
+        <label for="auth-password">密码</label>
+        <input id="auth-password" type="password" maxlength="64" placeholder="至少 6 位" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" id="auth-submit">登 录</button>
+      <p class="auth-hint" id="auth-hint">演示账号：admin / admin123（管理员）· dev / demo123</p>
+    </form>
+  </div>
+</div>
+
+<!-- 发帖弹窗 -->
+<div class="modal-mask hidden" id="post-modal">
+  <div class="modal modal-wide">
+    <button class="modal-close" id="post-close">✕</button>
+    <h2 class="modal-title" id="post-modal-title">发布新帖</h2>
+    <form id="post-form" class="auth-form">
+      <div class="field">
+        <label>板块</label>
+        <select id="post-category" class="input"></select>
+      </div>
+      <div class="field">
+        <label for="post-title">标题</label>
+        <input id="post-title" maxlength="80" placeholder="一句话说清楚主题" required>
+      </div>
+      <div class="field">
+        <label for="post-tags">标签（用逗号分隔，最多 8 个）</label>
+        <input id="post-tags" maxlength="120" placeholder="如：Node.js, 前端, 求助">
+      </div>
+      <div class="field">
+        <label for="post-content">内容 <span class="editor-tip">支持 **加粗**、`行内代码`、```代码块```、@提及、链接</span></label>
+        <textarea id="post-content" rows="10" maxlength="20000" placeholder="分享你的想法…" required></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" id="post-submit">发布</button>
+    </form>
+  </div>
+</div>
+
+<!-- 轻提示 -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
